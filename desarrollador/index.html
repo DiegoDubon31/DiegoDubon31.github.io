@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diego Dubón · Desarrollador de Software</title>
+<meta name="description" content="Desarrollador de software en Ciudad de Guatemala. Construyo aplicaciones web e integraciones con .NET (C#), PHP/Laravel, React y Python.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(97.5% .008 90);--surface:oklch(99.5% .004 90);--ink:oklch(22% .02 260);--mute:oklch(46% .02 260);
+  --line:oklch(88% .012 90);--accent:oklch(52% .15 40);--accent-ink:#fff;--accent-soft:oklch(94% .035 50);
+  --head:'Bricolage Grotesque','Helvetica Neue',sans-serif;--body:'Instrument Sans','Helvetica Neue',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+:root[data-theme=dark]{
+  --bg:oklch(18% .015 260);--surface:oklch(22% .017 260);--ink:oklch(95% .01 90);--mute:oklch(72% .015 260);
+  --line:oklch(32% .02 260);--accent:oklch(74% .15 50);--accent-ink:oklch(18% .015 260);--accent-soft:oklch(28% .04 50);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:oklch(18% .015 260);--surface:oklch(22% .017 260);--ink:oklch(95% .01 90);--mute:oklch(72% .015 260);
+  --line:oklch(32% .02 260);--accent:oklch(74% .15 50);--accent-ink:oklch(18% .015 260);--accent-soft:oklch(28% .04 50);}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:500 13px var(--mono)}
+.top nav{display:flex;gap:22px;align-items:center}.top a{color:var(--mute);text-decoration:none}.top a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:15px}
+#theme:hover{color:var(--accent);border-color:var(--accent)}
+.hero{display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:center;padding:clamp(40px,8vw,96px) 0 clamp(48px,8vw,88px)}
+.eyebrow{font:500 13px var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(44px,8vw,88px)/.98 var(--head);letter-spacing:-.03em;margin:14px 0 10px}
+.role{font:500 clamp(20px,3vw,28px)/1.2 var(--head);color:var(--mute)}
+.intro{max-width:34em;margin:24px 0 32px;font-size:clamp(17px,2vw,20px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:.15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.p:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.photo{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px;border:1px solid var(--line)}
+section{padding:clamp(40px,7vw,72px) 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(28px,4vw,40px)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:36px;max-width:38em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.card h3{font:700 22px/1.2 var(--head);letter-spacing:-.01em}
+.org{font:400 12px var(--mono);color:var(--mute);margin-top:4px}
+.flow{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.n{font:500 12px/1.25 var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.n.me{border-color:var(--accent);background:var(--accent-soft)}
+.a{width:22px;height:10px;flex:none;color:var(--accent)}
+.legend{font:400 11px var(--mono);color:var(--mute);display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--accent-soft);border:1px solid var(--accent)}
+dl{display:grid;gap:10px}dt{font:500 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}dd{font-size:15.5px;line-height:1.5}
+.res{font-weight:600}
+.stack{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font:400 12px/1.6 var(--mono);color:var(--mute)}
+.teach{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 clamp(64px,10vw,112px)/1 var(--head);color:var(--accent);letter-spacing:-.04em}
+.big small{display:block;font:500 13px var(--mono);color:var(--mute);letter-spacing:0;margin-top:6px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.skills h3{font:500 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:14.5px;background:var(--surface)}
+footer{border-top:1px solid var(--line);padding:56px 0 64px}
+footer h2{margin-bottom:20px}
+.how{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.how li{padding:18px 0;border-top:1px solid var(--line)}
+.how b{display:block;font:600 18px/1.3 var(--head);margin-bottom:4px}
+.how p{font-size:15.5px;color:var(--mute)}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.contact{display:grid;gap:8px;font:400 15px var(--mono)}
+.contact span{color:var(--mute);display:inline-block;min-width:80px}
+.contact a{color:var(--ink)}.contact a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:820px){.grid,.skills{grid-template-columns:1fr}.teach{grid-template-columns:1fr;gap:12px}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;gap:28px}.photo{width:120px;order:-1}.top nav a.h{display:none}.card{padding:20px}}
+</style>
+</head>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="ar" viewBox="0 0 22 10"><path d="M0 5h19M15 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></defs></svg>
+<div class="wrap">
+<header class="top"><span>diegodubon31.github.io</span>
+<nav><a class="h" href="#work">Proyectos</a><a class="h" href="#teaching">Docencia</a><a class="h" href="#education">Educación</a><a class="h" href="#skills">Habilidades</a><a href="#contact">Contacto</a><button id="theme" aria-label="Cambiar tema claro/oscuro">◐</button></nav></header>
+
+<div class="hero">
+<div>
+<p class="eyebrow">Ciudad de Guatemala</p>
+<h1>Diego Dubón</h1>
+<p class="role">Desarrollador de Software</p>
+<p class="intro">Casi 3 años programando entre proyectos académicos, freelance y profesionales. Analizo, diseño y desarrollo aplicaciones web e integraciones con .NET (C#), PHP/Laravel, React y Python, de la base de datos al despliegue en producción.</p>
+<div class="btns">
+<a class="btn p" href="CV_Diego_Dubon.pdf" download>Descargar CV</a>
+<a class="btn" href="https://www.linkedin.com/in/diego-dubón-3592a82ab" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/DiegoDubon31" target="_blank" rel="noopener">GitHub</a>
+</div></div>
+<img class="photo" src="../diego_dubon.jpg" alt="Retrato de Diego Dubón">
+</div>
+
+<section id="work">
+<h2>Proyectos destacados</h2>
+<p class="sub">Gran parte del código es privado, por lo que cada proyecto se describe en lugar de enlazarse. Los nodos resaltados son lo que construí yo.</p>
+<div class="grid">
+
+<article class="card">
+<div><h3>Manada Mammuth</h3><p class="org"><a href="https://manadamammuth.com" target="_blank" rel="noopener">manadamammuth.com</a> · en producción</p></div>
+<div class="flow" role="img" aria-label="GitHub Actions a Docker a DigitalOcean ejecutando Laravel y MySQL">
+<div class="row"><span class="n me">GitHub Actions</span><svg class="a"><use href="#ar"/></svg><span class="n me">Docker</span><svg class="a"><use href="#ar"/></svg><span class="n">DigitalOcean<br>Laravel + MySQL</span></div>
+</div>
+<dl>
+<div><dt>Problema</dt><dd>Gestionar eventos y membresías de forma manual para unos 300 participantes por evento.</dd></div>
+<div><dt>Construí</dt><dd>Una plataforma completa en Laravel y MySQL: formularios dinámicos por rol, documentos de consentimiento generados automáticamente, asignación de grupos y control de pagos. La contenericé con Docker Compose y automaticé el despliegue con GitHub Actions (antes en AWS EC2, ahora en DigitalOcean).</dd></div>
+</dl>
+<p class="stack">Laravel · PHP · MySQL · Docker Compose · GitHub Actions · DigitalOcean</p>
+</article>
+
+<article class="card">
+<div><h3>Pagos con CyberSource</h3><p class="org">IceBearSoft · cliente: AYUVI</p></div>
+<div class="flow" role="img" aria-label="Navegador a backend Laravel PHP a CyberSource 3-D Secure">
+<div class="row"><span class="n me">Navegador (JavaScript)</span><svg class="a"><use href="#ar"/></svg><span class="n me">Backend Laravel/PHP</span><svg class="a"><use href="#ar"/></svg><span class="n">CyberSource<br>3-D Secure</span></div>
+</div>
+<dl>
+<div><dt>Construí</dt><dd>Integré la pasarela de pagos CyberSource con autenticación 3-D Secure en el backend Laravel/PHP de un sitio con pagos en línea, incluido el JavaScript del intercambio de validación en varios pasos entre navegador, backend y CyberSource.</dd></div>
+</dl>
+<p class="stack">PHP · Laravel · JavaScript · CyberSource</p>
+</article>
+
+<article class="card">
+<div><h3>Integraciones empresariales</h3><p class="org">DISAGRO</p></div>
+<div class="flow" role="img" aria-label="API de InvGate a middleware C#/.NET a sistemas internos; XML a Camel Karavan a JSON a facturación electrónica SAP">
+<div class="row"><span class="n">API de InvGate</span><svg class="a"><use href="#ar"/></svg><span class="n me">Middleware C#/.NET</span><svg class="a"><use href="#ar"/></svg><span class="n">Sistemas internos</span></div>
+<div class="row"><span class="n">XML</span><svg class="a"><use href="#ar"/></svg><span class="n me">Camel Karavan</span><svg class="a"><use href="#ar"/></svg><span class="n">JSON</span><svg class="a"><use href="#ar"/></svg><span class="n">Facturación electrónica SAP (CR)</span></div>
+</div>
+<dl>
+<div><dt>Construí</dt><dd>Lideré la migración de ~3,000 activos de TI a InvGate Assets Management y mantengo el middleware a la medida en .NET (C#) que conecta su API con los sistemas internos. Construí transformaciones XML a JSON en Apache Camel Karavan para la facturación electrónica de SAP en Costa Rica.</dd></div>
+<div><dt>También</dt><dd>Documenté 15 sistemas empresariales con ArchiMate como arquitecto de referencia del equipo, y trabajo con MongoDB en las aplicaciones web Laravel.</dd></div>
+</dl>
+<p class="stack">C# · .NET · REST APIs · Apache Camel Karavan · SAP BTP · MongoDB</p>
+</article>
+
+<article class="card">
+<div><h3>Integración de muestras de laboratorio</h3><p class="org">DISAGRO</p></div>
+<div class="flow" role="img" aria-label="Sistema web a flujo de Power Automate a bot RPA a sistema legado de laboratorio">
+<div class="row"><span class="n">Sistema web</span><svg class="a"><use href="#ar"/></svg><span class="n me">Flujo Power Automate<br>(actúa como API)</span><svg class="a"><use href="#ar"/></svg><span class="n me">Bot RPA</span><svg class="a"><use href="#ar"/></svg><span class="n">Sistema legado<br>VPN + escritorio remoto</span></div>
+</div>
+<dl>
+<div><dt>Problema</dt><dd>Un sistema legado de laboratorio, sin API y detrás de VPN y escritorio remoto, necesitaba los mismos datos que nuestro sistema web.</dd></div>
+<div><dt>Construí</dt><dd>Un flujo en la nube de Power Automate que actúa como API, más un bot RPA.</dd></div>
+<div><dt>Resultado</dt><dd class="res">Reduje 50% el tiempo de procesamiento por muestra (de 20 a 10 minutos).</dd></div>
+</dl>
+<p class="stack">Power Automate · RPA · VPN · Escritorio remoto</p>
+</article>
+
+</div>
+<p class="legend" style="margin-top:18px"><i></i> Construido por mí</p>
+</section>
+
+<section id="teaching">
+<div class="teach">
+<div class="big">41<small>estudiantes</small></div>
+<div><h2>Docencia</h2>
+<p>Dirijo el laboratorio de Organización de Lenguajes y Compiladores 2 en la Universidad de San Carlos de Guatemala, donde 41 estudiantes construyen un compilador funcional en Python (PLY).</p></div>
+</div>
+</section>
+
+<section id="education">
+<h2>Educación</h2>
+<p class="sub"><b>Ingeniería en Ciencias y Sistemas</b>, Universidad de San Carlos de Guatemala (USAC) · cierre esperado 2027</p>
+<dl>
+<div><dt>Proyecto</dt><dd>Análisis y Diseño de Sistemas 1: diseñé el modelo de datos de un sistema completo en SQL Server, con stored procedures, y desplegué la base de datos en Azure.</dd></div>
+<div><dt>Cursos relevantes</dt><dd>Bases de Datos 1, Análisis y Diseño de Sistemas 1 y 2, Compiladores 1 y 2, Seminario de Sistemas 1 y 2</dd></div>
+<div><dt>Certificaciones</dt><dd>Samsung Innovation Campus: Python, Inteligencia Artificial e IA Generativa (en curso, oct 2026 – mar 2027) · Docker Avanzado, Platzi (jul 2026) · Registered Scrum Team Member, Scrum Inc. (jun 2025) · TypeScript Developer Bootcamp, LaserAnts (sep 2024) · Seeds for the Future, Huawei: 1 de 10 delegados de Guatemala (oct 2023)</dd></div>
+</dl>
+</section>
+
+<section id="skills">
+<h2 style="margin-bottom:32px">Habilidades</h2>
+<div class="skills">
+<div><h3>Lenguajes y frameworks</h3><div class="tags"><span>C# (.NET)</span><span>PHP (Laravel)</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Java</span></div></div>
+<div><h3>Bases de datos</h3><div class="tags"><span>SQL Server</span><span>Stored procedures</span><span>Azure</span><span>MySQL</span><span>MongoDB</span></div></div>
+<div><h3>Control de versiones y despliegue</h3><div class="tags"><span>Git</span><span>GitHub</span><span>GitHub Actions</span><span>Docker</span><span>Docker Compose</span></div></div>
+<div><h3>Integración y automatización</h3><div class="tags"><span>REST APIs</span><span>Apache Camel Karavan</span><span>Power Automate</span><span>InvGate</span></div></div>
+<div><h3>Metodología y sistemas</h3><div class="tags"><span>Scrum</span><span>ArchiMate</span><span>Linux (CentOS)</span><span>WSL</span><span>IIS</span></div></div>
+<div><h3>Idiomas</h3><div class="tags"><span>Español nativo</span><span>Inglés C1</span></div></div>
+</div>
+</section>
+
+<section id="how">
+<h2 style="margin-bottom:28px">Cómo trabajo</h2>
+<ul class="how">
+<li><b>Del requerimiento a producción</b><p>Convierto solicitudes de RR. HH., Operaciones y SAP en soluciones funcionales, y doy soporte a lo que entrego.</p></li>
+<li><b>Análisis y diseño antes de programar</b><p>Escribí especificaciones de API para dos socios externos y documenté 15 sistemas con ArchiMate.</p></li>
+<li><b>Explico lo técnico a quien no lo es</b><p>Guié a un equipo de laboratorio nuevo en APIs a través de una integración RPA; enseño un laboratorio de compiladores a 41 estudiantes.</p></li>
+<li><b>Trabajo en equipos ágiles</b><p>Equipo Scrum@Scale; Registered Scrum Team Member (Scrum Inc.).</p></li>
+</ul>
+</section>
+</div>
+
+<footer id="contact"><div class="wrap">
+<h2>Contacto</h2>
+<div class="contact">
+<div><span>Correo</span><a href="mailto:diegodubon03@gmail.com">diegodubon03@gmail.com</a></div>
+<div><span>LinkedIn</span><a href="https://www.linkedin.com/in/diego-dubón-3592a82ab" target="_blank" rel="noopener">linkedin.com/in/diego-dubón-3592a82ab</a></div>
+<div><span>GitHub</span><a href="https://github.com/DiegoDubon31" target="_blank" rel="noopener">github.com/DiegoDubon31</a></div>
+</div></div></footer>
+
+<script>
+(function(){var r=document.documentElement,s=localStorage.getItem('theme');if(s)r.dataset.theme=s;
+document.getElementById('theme').onclick=function(){var d=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';r.dataset.theme=d;localStorage.setItem('theme',d)}})();
+</script>
+</body>
+</html>
